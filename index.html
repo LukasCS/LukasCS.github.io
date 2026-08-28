@@ -16,7 +16,7 @@
 </header>
 <nav class="site-nav" aria-label="Section navigation">
   <ul>
-    <li><a href="#live-demo">Live Test</a></li>
+    <li><a href="#live-demo">Run It</a></li>
     <li><a href="#self-assessment">Self-Assessment</a></li>
     <li><a href="#code-review">Code Review</a></li>
     <li><a href="#enhancement-one">Enhancement One</a></li>
@@ -31,13 +31,9 @@
 <main>
 
 <section id="live-demo" class="live-demo">
-  <h2>Live test of the application</h2>
-  <p>The enhanced application is deployed and running on a public server, so you can use it now rather than only read about it.</p>
-  <p class="live-links">
-    <a class="live-button" href="https://travlr-cs499.duckdns.org">Open the customer site</a>
-    <a class="live-button" href="https://travlr-cs499-admin.duckdns.org">Open the catalogue and admin application</a>
-  </p>
-  <p class="live-note">Register an account on the catalogue application to rate trips; every account starts as a standard user. Creating, editing, and deleting trips is refused unless an account holds the administrator role, which can only be granted on the server itself. The sample trips are reloaded every hour, so anything you change is temporary.</p>
+  <h2>Running the application</h2>
+  <p>During the capstone's grading period the enhanced application ran on a public server over HTTPS; the course is complete and that server has been retired. The deployment itself &mdash; hardened machine, database reachable only locally, supervised backend, automatic certificates &mdash; is described in the Final Polish section below and documented step by step in <code>DEPLOYMENT.md</code> inside the final code archive.</p>
+  <p class="live-note">To run the application yourself, <a href="CS499_Final_Travlr_Original_and_Enhanced.zip">download the final code archive</a> and follow its README: with Node.js and MongoDB installed, <code>npm run setup</code> followed by <code>npm run dev</code> brings up the customer site and the catalogue application together.</p>
 </section>
 
 <section id="self-assessment" class="narrative-body">
@@ -189,7 +185,7 @@
   <li><strong>Code review:</strong> closed captions added to the code review video for accessibility.</li>
   <li><strong>Security and hygiene:</strong> secrets removed from all public code zips and the signing key rotated. Every published dependency advisory was then reviewed and patched: the backend went from sixteen reported vulnerabilities, four of them critical, to none, by upgrading Express, the Handlebars template engine, and the request logger, and by removing an abandoned registry package that was shadowing Node&rsquo;s own built-in cryptography module. The four remaining frontend advisories affect only the development server or behaviour this application does not use; the README states which they are and why each was left in place.</li>
   <li><strong>Customer site:</strong> the server-rendered customer site was finished, with seven leftover placeholder template pages removed and a working, sanitized, database-backed Contact form added. A final testing pass then repaired three defects a reader would have met on the first visit: fifteen of the twenty-seven trips showed broken image boxes because their photographs had never been copied into the folder the customer site reads from; every page requested an icon file that did not exist; and the Contact page left its whole left half empty, which now carries the company address, mailbox, telephone, and opening hours.</li>
-  <li><strong>Deployment:</strong> the application now runs on a public server over HTTPS, with the database reachable only from the machine itself, the backend supervised so it restarts if it stops, the admin application built against the server's own address, and certificates obtained and renewed automatically. The whole setup is written up step by step in <code>DEPLOYMENT.md</code> inside the final code archive, and the running site is linked at the top of this page.</li>
+  <li><strong>Deployment:</strong> the application ran on a public server over HTTPS for the capstone's grading period, with the database reachable only from the machine itself, the backend supervised so it restarts if it stops, the admin application built against the server's own address, and certificates obtained and renewed automatically. The server was retired after the course completed; the whole setup is written up step by step in <code>DEPLOYMENT.md</code> inside the final code archive, so it can be reproduced on any Ubuntu machine.</li>
   <li><strong>First-run reliability:</strong> the setup script could not install dependencies on current versions of Node.js for Windows, and reported only that installation had failed without saying why. It now launches package installation the way current Node.js requires, and separates &ldquo;the command could not be started&rdquo; from &ldquo;the command ran and reported an error&rdquo;, printing the underlying reason for each.</li>
   <li><strong>Community trip ratings:</strong> signed-in users rate any trip 1 to 5 stars, one rating per account per trip, with averages and counts computed by MongoDB aggregation and shown on the catalog cards and the customer Travel page.</li>
   <li><strong>Booking requests and one connected product:</strong> the customer pages had listed trips without the facts a visitor decides on, and offered no way to act on one. Every listing now carries its resort, departure date, length, and per-person price in the same format the catalog application uses, and each trip on the Travel page opens a booking-request panel built from a plain HTML <code>details</code> element, so it needs no client-side script to work. Submitting it stores an enquiry &mdash; trip, visitor, party size, notes, and no payment data &mdash; through a new <code>POST /api/bookings</code> endpoint that verifies the trip still exists and takes the trip name from the catalog rather than from the submitted form. Both customer pages now also invite the visitor into the catalog application for keyword search, filtering, recommendations, and rating, through a configured address rather than a hardcoded link, which joins the two halves of the project into one product a visitor can move through.</li>
