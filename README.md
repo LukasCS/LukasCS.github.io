@@ -8,3 +8,9 @@ https://github.com/LukasCS/travlr-eportfolio and is served at https://lukascs.gi
 The old page addresses (`more.html`, `narratives/*.html`) redirect there.
 
 One static `index.html`, no build step. Every number on the page comes from the README of the project it describes.
+
+## Screenshots
+
+![The live page, screenshot 1](shots/page-1.png)
+
+![The live page, screenshot 2](shots/page-2.png)
