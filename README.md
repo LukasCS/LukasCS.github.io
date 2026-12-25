@@ -1,7 +1,7 @@
 # lukascs.github.io
 
 The home page of Lukas Brkovic Leighton: the products, a selection of the portfolio projects by area, and links to
-all 61 projects (https://lukascs.github.io/showcase/) and the resumes by role (https://lukascs.github.io/CSresume2/).
+all 87 projects (https://lukascs.github.io/showcase/) and the resumes by role (https://lukascs.github.io/CSresume2/).
 
 The CS-499 capstone ePortfolio (Travlr) that used to live here moved, with its full history, to
 https://github.com/LukasCS/travlr-eportfolio and is served at https://lukascs.github.io/travlr-eportfolio/.
